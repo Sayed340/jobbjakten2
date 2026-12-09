@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<title>Jobbjakten</title>
+<style>
+body { font-family: sans-serif; padding: 20px; background: #f2f2f2; }
+h1 { text-align: center; }
+input { width: 70%; padding: 12px; font-size: 16px; }
+button { padding: 12px; font-size: 16px; background: black; color: white; border: none; }
+.job { background: white; padding: 15px; margin-top: 10px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<h1>Jobbjakten</h1>
+<input id="sok" placeholder="Skriv t.ex. lager, Stockholm...">
+<button onclick="sokJobb()">Sök</button>
+<div id="resultat"></div>
+<script>
+let jobb = [
+  { titel: "Lagerarbetare", plats: "Oskarshamn", foretag: "Logistik AB" },
+  { titel: "Kock", plats: "Kalmar", foretag: "Restaurang Havet" },
+  { titel: "Kassapersonal", plats: "Oskarshamn", foretag: "ICA" },
+  { titel: "Truckförare", plats: "Stockholm", foretag: "Flytt & Frakt" },
+  { titel: "Utvecklare", plats: "Distans", foretag: "Softhouse" }
+];
+function sokJobb() {
+  let ord = document.getElementById("sok").value.toLowerCase();
+  let hittade = jobb.filter(j => j.titel.toLowerCase().includes(ord) || j.plats.toLowerCase().includes(ord));
+  let div = document.getElementById("resultat");
+  div.innerHTML = "";
+  if (hittade.length === 0) { div.innerHTML = "<p>Inga jobb hittades. Prova 'lager' eller 'Oskarshamn'</p>"; return; }
+  hittade.forEach(j => { div.innerHTML += `<div class="job"><b>${j.titel}</b><br>${j.foretag} - ${j.plats}</div>`; });
+}
+sokJobb();
+</script>
+</body>
+</html>
