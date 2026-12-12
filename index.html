@@ -10,33 +10,49 @@ h1{text-align:center}
 input{width:70%;padding:14px;font-size:16px;border-radius:10px;border:1px solid #ddd}
 .job{background:white;padding:15px;border-radius:12px;margin:10px auto;max-width:600px}
 button{background:#111;color:white;border:0;padding:12px 18px;border-radius:8px}
+#inget{text-align:center;display:none;margin-top:20px;font-size:18px}
 </style>
 </head>
 <body>
 <h1>🔍 Jobbjakten - Stockholm</h1>
-<p style="text-align:center">Skriv Kock, Lager, Södermalm...</p>
+<p style="text-align:center">Skriv Kock, Vård, Lager, Södermalm...</p>
 <div style="text-align:center">
-<input id="sok" placeholder="Sök jobb...">
+<input id="sok" placeholder="Sök jobb, tjänst...">
 <button type="button" onclick="sokJobb()">SÖK</button>
 </div>
 <div id="lista" style="margin-top:20px">
-<div class="job">👨‍🍳 <b>Kock - Södermalm</b><br>Stockholm - 32 000 kr</div>
-<div class="job">🍽️ <b>Servitör - Gamla Stan</b><br>Stockholm - 29 000 kr</div>
-<div class="job">📦 <b>Lagerarbetare - Arlanda</b><br>Stockholm - 30 500 kr</div>
-<div class="job">🧹 <b>Städare - Vasastan</b><br>Stockholm - 27 000 kr</div>
-<div class="job">☕ <b>Barista - Östermalm</b><br>Stockholm - 28 500 kr</div>
-<div class="job">🚗 <b>Budbilsförare - Kungsholmen</b><br>Stockholm - 31 000 kr</div>
-<div class="job">💻 <b>Kundtjänst - Solna</b><br>Stockholm - 30 000 kr</div>
-<div class="job">🏪 <b>Butiksmedarbetare - City</b><br>Stockholm - 28 000 kr</div>
+<div class="job">👨‍🍳 <b>Kock - Södermalm</b><br>Stockholm - 32 000 kr - Tjänst Heltid</div>
+<div class="job">🍽️ <b>Servitör - Gamla Stan</b><br>Stockholm - 29 000 kr - Tjänst Deltid</div>
+<div class="job">📦 <b>Lagerarbetare - Arlanda</b><br>Stockholm - 30 500 kr - Tjänst Heltid Lager</div>
+<div class="job">🧹 <b>Städare - Vasastan</b><br>Stockholm - 27 000 kr - Tjänst Städ</div>
+<div class="job">☕ <b>Barista - Östermalm</b><br>Stockholm - 28 500 kr - Tjänst Café</div>
+<div class="job">🚗 <b>Budbilsförare - Kungsholmen</b><br>Stockholm - 31 000 kr - Tjänst Chaufför Körkort</div>
+<div class="job">💻 <b>Kundtjänst - Solna</b><br>Stockholm - 30 000 kr - Tjänst Kontor</div>
+<div class="job">🏪 <b>Butiksmedarbetare - City</b><br>Stockholm - 28 000 kr - Tjänst Butik</div>
+<div class="job">❤️ <b>Vårdbiträde - Södermalm</b><br>Stockholm - 29 500 kr - Tjänst Vård Omsorg</div>
+<div class="job">🏥 <b>Undersköterska - Solna</b><br>Stockholm - 33 000 kr - Tjänst Vård Sjukhus</div>
+<div class="job">👵 <b>Personlig Assistent - Bromma</b><br>Stockholm - 30 000 kr - Tjänst Vård Assistent</div>
+<div class="job">👶 <b>Barnskötare - Östermalm</b><br>Stockholm - 29 000 kr - Tjänst Förskola Barn Vård</div>
+<div class="job">🧑‍🏫 <b>Lärare - Vasastan</b><br>Stockholm - 35 000 kr - Tjänst Skola</div>
+<div class="job">🧑‍💻 <b>IT-Support - Kista</b><br>Stockholm - 34 000 kr - Tjänst IT Data</div>
+<div class="job">🔧 <b>Vaktmästare - Hägersten</b><br>Stockholm - 30 000 kr - Tjänst Fastighet</div>
+<div class="job">🚕 <b>Taxichaufför - City</b><br>Stockholm - 32 000 kr - Tjänst Chaufför Taxi Körkort</div>
+<div class="job">🍕 <b>Pizzabagare - Farsta</b><br>Stockholm - 29 500 kr - Tjänst Restaurang Kock</div>
+<div class="job">💇 <b>Frisör - Kungsholmen</b><br>Stockholm - 31 000 kr - Tjänst Salong</div>
+<div class="job">🏋️ <b>Personlig Tränare - Södermalm</b><br>Stockholm - 32 000 kr - Tjänst Gym Träning</div>
+<div class="job">🧑‍🔧 <b>Elektriker - Järfälla</b><br>Stockholm - 36 000 kr - Tjänst El Bygg</div>
 </div>
+<div id="inget">😔 Inga jobb hittades för din sökning.<br>Prova Kock, Vård, Lager...</div>
 <script>
 function sokJobb(){
 var q = document.getElementById('sok').value.toLowerCase();
 var jobs = document.getElementsByClassName('job');
+var hittade = 0;
 for(var i=0;i<jobs.length;i++){
 var text = jobs[i].innerText.toLowerCase();
-if(text.indexOf(q) !== -1){ jobs[i].style.display='block'; } else { jobs[i].style.display='none'; }
+if(text.indexOf(q) !== -1){ jobs[i].style.display='block'; hittade++; } else { jobs[i].style.display='none'; }
 }
+if(hittade==0){ document.getElementById('inget').style.display='block'; } else { document.getElementById('inget').style.display='none'; }
 }
 </script>
 </body>
