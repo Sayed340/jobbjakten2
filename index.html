@@ -15,10 +15,12 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;ba
 .search-box button{background:#2575fc;color:white;border:0;padding:12px 22px;border-radius:10px;font-weight:700;font-size:16px}
 .job{background:white;padding:16px;border-radius:16px;margin:12px auto;max-width:600px;display:flex;gap:14px;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,0.06)}
 .emoji{font-size:32px;background:#f0f2ff;width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:12px;flex-shrink:0}
+.job-info{flex:1}
 .job b{font-size:17px}
 .job span{color:#666;font-size:14px}
 .tag{background:#eef2ff;color:#2575fc;font-size:12px;padding:4px 8px;border-radius:20px;font-weight:700;margin-top:6px;display:inline-block}
-.lon{margin-left:auto;font-weight:800;color:#111;white-space:nowrap}
+.lon{font-weight:800;color:#111;white-space:nowrap;font-size:15px}
+.ansok{background:#22c55e;color:white;border:0;padding:10px 14px;border-radius:10px;font-weight:700;font-size:14px;margin-top:8px}
 #inget{text-align:center;display:none;margin-top:30px;font-size:18px}
 </style>
 </head>
@@ -33,26 +35,26 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;ba
 </div>
 <p style="text-align:center;color:#666;font-size:14px">Populärt: Kock • Vård • Lager • Chaufför</p>
 <div id="lista">
-<div class="job"><div class="emoji">👨‍🍳</div><div><b>Kock - Södermalm</b><br><span>Stockholm • Heltid</span><br><span class="tag">Tjänst Kock</span></div><div class="lon">32 000 kr</div></div>
-<div class="job"><div class="emoji">🍽️</div><div><b>Servitör - Gamla Stan</b><br><span>Stockholm • Deltid</span><br><span class="tag">Tjänst Servering</span></div><div class="lon">29 000 kr</div></div>
-<div class="job"><div class="emoji">📦</div><div><b>Lagerarbetare - Arlanda</b><br><span>Stockholm • Heltid</span><br><span class="tag">Tjänst Lager</span></div><div class="lon">30 500 kr</div></div>
-<div class="job"><div class="emoji">🧹</div><div><b>Städare - Vasastan</b><br><span>Stockholm • Deltid</span><br><span class="tag">Tjänst Städ</span></div><div class="lon">27 000 kr</div></div>
-<div class="job"><div class="emoji">☕</div><div><b>Barista - Östermalm</b><br><span>Stockholm • Deltid</span><br><span class="tag">Tjänst Café</span></div><div class="lon">28 500 kr</div></div>
-<div class="job"><div class="emoji">🚗</div><div><b>Budbilsförare - Kungsholmen</b><br><span>Stockholm • Heltid</span><br><span class="tag">Tjänst Chaufför Körkort</span></div><div class="lon">31 000 kr</div></div>
-<div class="job"><div class="emoji">💻</div><div><b>Kundtjänst - Solna</b><br><span>Stockholm • Heltid</span><br><span class="tag">Tjänst Kontor</span></div><div class="lon">30 000 kr</div></div>
-<div class="job"><div class="emoji">🏪</div><div><b>Butiksmedarbetare - City</b><br><span>Stockholm • Deltid</span><br><span class="tag">Tjänst Butik</span></div><div class="lon">28 000 kr</div></div>
-<div class="job"><div class="emoji">❤️</div><div><b>Vårdbiträde - Södermalm</b><br><span>Stockholm • Heltid</span><br><span class="tag">Tjänst Vård Omsorg</span></div><div class="lon">29 500 kr</div></div>
-<div class="job"><div class="emoji">🏥</div><div><b>Undersköterska - Solna</b><br><span>Stockholm • Heltid</span><br><span class="tag">Tjänst Vård Sjukhus</span></div><div class="lon">33 000 kr</div></div>
-<div class="job"><div class="emoji">👵</div><div><b>Personlig Assistent - Bromma</b><br><span>Stockholm • Heltid</span><br><span class="tag">Tjänst Vård Assistent</span></div><div class="lon">30 000 kr</div></div>
-<div class="job"><div class="emoji">👶</div><div><b>Barnskötare - Östermalm</b><br><span>Stockholm • Heltid</span><br><span class="tag">Tjänst Förskola Barn Vård</span></div><div class="lon">29 000 kr</div></div>
-<div class="job"><div class="emoji">🧑‍🏫</div><div><b>Lärare - Vasastan</b><br><span>Stockholm • Heltid</span><br><span class="tag">Tjänst Skola</span></div><div class="lon">35 000 kr</div></div>
-<div class="job"><div class="emoji">🧑‍💻</div><div><b>IT-Support - Kista</b><br><span>Stockholm • Heltid</span><br><span class="tag">Tjänst IT Data</span></div><div class="lon">34 000 kr</div></div>
-<div class="job"><div class="emoji">🔧</div><div><b>Vaktmästare - Hägersten</b><br><span>Stockholm • Heltid</span><br><span class="tag">Tjänst Fastighet</span></div><div class="lon">30 000 kr</div></div>
-<div class="job"><div class="emoji">🚕</div><div><b>Taxichaufför - City</b><br><span>Stockholm • Heltid</span><br><span class="tag">Tjänst Chaufför Taxi Körkort</span></div><div class="lon">32 000 kr</div></div>
-<div class="job"><div class="emoji">🍕</div><div><b>Pizzabagare - Farsta</b><br><span>Stockholm • Heltid</span><br><span class="tag">Tjänst Restaurang Kock</span></div><div class="lon">29 500 kr</div></div>
-<div class="job"><div class="emoji">💇</div><div><b>Frisör - Kungsholmen</b><br><span>Stockholm • Heltid</span><br><span class="tag">Tjänst Salong</span></div><div class="lon">31 000 kr</div></div>
-<div class="job"><div class="emoji">🏋️</div><div><b>Personlig Tränare - Södermalm</b><br><span>Stockholm • Deltid</span><br><span class="tag">Tjänst Gym Träning</span></div><div class="lon">32 000 kr</div></div>
-<div class="job"><div class="emoji">🧑‍🔧</div><div><b>Elektriker - Järfälla</b><br><span>Stockholm • Heltid</span><br><span class="tag">Tjänst El Bygg</span></div><div class="lon">36 000 kr</div></div>
+<div class="job"><div class="emoji">👨‍🍳</div><div class="job-info"><b>Kock - Södermalm</b><br><span>Stockholm • Heltid • 32 000 kr</span><br><span class="tag">Tjänst Kock</span><br><button class="ansok" onclick="ansok('Kock - Södermalm')">Ansök →</button></div></div>
+<div class="job"><div class="emoji">🍽️</div><div class="job-info"><b>Servitör - Gamla Stan</b><br><span>Stockholm • Deltid • 29 000 kr</span><br><span class="tag">Tjänst Servering</span><br><button class="ansok" onclick="ansok('Servitör - Gamla Stan')">Ansök →</button></div></div>
+<div class="job"><div class="emoji">📦</div><div class="job-info"><b>Lagerarbetare - Arlanda</b><br><span>Stockholm • Heltid • 30 500 kr</span><br><span class="tag">Tjänst Lager</span><br><button class="ansok" onclick="ansok('Lagerarbetare - Arlanda')">Ansök →</button></div></div>
+<div class="job"><div class="emoji">🧹</div><div class="job-info"><b>Städare - Vasastan</b><br><span>Stockholm • Deltid • 27 000 kr</span><br><span class="tag">Tjänst Städ</span><br><button class="ansok" onclick="ansok('Städare - Vasastan')">Ansök →</button></div></div>
+<div class="job"><div class="emoji">☕</div><div class="job-info"><b>Barista - Östermalm</b><br><span>Stockholm • Deltid • 28 500 kr</span><br><span class="tag">Tjänst Café</span><br><button class="ansok" onclick="ansok('Barista - Östermalm')">Ansök →</button></div></div>
+<div class="job"><div class="emoji">🚗</div><div class="job-info"><b>Budbilsförare - Kungsholmen</b><br><span>Stockholm • Heltid • 31 000 kr</span><br><span class="tag">Tjänst Chaufför Körkort</span><br><button class="ansok" onclick="ansok('Budbilsförare - Kungsholmen')">Ansök →</button></div></div>
+<div class="job"><div class="emoji">💻</div><div class="job-info"><b>Kundtjänst - Solna</b><br><span>Stockholm • Heltid • 30 000 kr</span><br><span class="tag">Tjänst Kontor</span><br><button class="ansok" onclick="ansok('Kundtjänst - Solna')">Ansök →</button></div></div>
+<div class="job"><div class="emoji">🏪</div><div class="job-info"><b>Butiksmedarbetare - City</b><br><span>Stockholm • Deltid • 28 000 kr</span><br><span class="tag">Tjänst Butik</span><br><button class="ansok" onclick="ansok('Butiksmedarbetare - City')">Ansök →</button></div></div>
+<div class="job"><div class="emoji">❤️</div><div class="job-info"><b>Vårdbiträde - Södermalm</b><br><span>Stockholm • Heltid • 29 500 kr</span><br><span class="tag">Tjänst Vård Omsorg</span><br><button class="ansok" onclick="ansok('Vårdbiträde - Södermalm')">Ansök →</button></div></div>
+<div class="job"><div class="emoji">🏥</div><div class="job-info"><b>Undersköterska - Solna</b><br><span>Stockholm • Heltid • 33 000 kr</span><br><span class="tag">Tjänst Vård Sjukhus</span><br><button class="ansok" onclick="ansok('Undersköterska - Solna')">Ansök →</button></div></div>
+<div class="job"><div class="emoji">👵</div><div class="job-info"><b>Personlig Assistent - Bromma</b><br><span>Stockholm • Heltid • 30 000 kr</span><br><span class="tag">Tjänst Vård Assistent</span><br><button class="ansok" onclick="ansok('Personlig Assistent - Bromma')">Ansök →</button></div></div>
+<div class="job"><div class="emoji">👶</div><div class="job-info"><b>Barnskötare - Östermalm</b><br><span>Stockholm • Heltid • 29 000 kr</span><br><span class="tag">Tjänst Förskola Barn Vård</span><br><button class="ansok" onclick="ansok('Barnskötare - Östermalm')">Ansök →</button></div></div>
+<div class="job"><div class="emoji">🧑‍🏫</div><div class="job-info"><b>Lärare - Vasastan</b><br><span>Stockholm • Heltid • 35 000 kr</span><br><span class="tag">Tjänst Skola</span><br><button class="ansok" onclick="ansok('Lärare - Vasastan')">Ansök →</button></div></div>
+<div class="job"><div class="emoji">🧑‍💻</div><div class="job-info"><b>IT-Support - Kista</b><br><span>Stockholm • Heltid • 34 000 kr</span><br><span class="tag">Tjänst IT Data</span><br><button class="ansok" onclick="ansok('IT-Support - Kista')">Ansök →</button></div></div>
+<div class="job"><div class="emoji">🔧</div><div class="job-info"><b>Vaktmästare - Hägersten</b><br><span>Stockholm • Heltid • 30 000 kr</span><br><span class="tag">Tjänst Fastighet</span><br><button class="ansok" onclick="ansok('Vaktmästare - Hägersten')">Ansök →</button></div></div>
+<div class="job"><div class="emoji">🚕</div><div class="job-info"><b>Taxichaufför - City</b><br><span>Stockholm • Heltid • 32 000 kr</span><br><span class="tag">Tjänst Chaufför Taxi Körkort</span><br><button class="ansok" onclick="ansok('Taxichaufför - City')">Ansök →</button></div></div>
+<div class="job"><div class="emoji">🍕</div><div class="job-info"><b>Pizzabagare - Farsta</b><br><span>Stockholm • Heltid • 29 500 kr</span><br><span class="tag">Tjänst Restaurang Kock</span><br><button class="ansok" onclick="ansok('Pizzabagare - Farsta')">Ansök →</button></div></div>
+<div class="job"><div class="emoji">💇</div><div class="job-info"><b>Frisör - Kungsholmen</b><br><span>Stockholm • Heltid • 31 000 kr</span><br><span class="tag">Tjänst Salong</span><br><button class="ansok" onclick="ansok('Frisör - Kungsholmen')">Ansök →</button></div></div>
+<div class="job"><div class="emoji">🏋️</div><div class="job-info"><b>Personlig Tränare - Södermalm</b><br><span>Stockholm • Deltid • 32 000 kr</span><br><span class="tag">Tjänst Gym Träning</span><br><button class="ansok" onclick="ansok('Personlig Tränare - Södermalm')">Ansök →</button></div></div>
+<div class="job"><div class="emoji">🧑‍🔧</div><div class="job-info"><b>Elektriker - Järfälla</b><br><span>Stockholm • Heltid • 36 000 kr</span><br><span class="tag">Tjänst El Bygg</span><br><button class="ansok" onclick="ansok('Elektriker - Järfälla')">Ansök →</button></div></div>
 </div>
 <div id="inget">😔 Inga jobb hittades.<br>Prova Kock, Vård, Lager...</div>
 <script>
@@ -65,6 +67,9 @@ var text = jobs[i].innerText.toLowerCase();
 if(text.indexOf(q) !== -1){ jobs[i].style.display='flex'; hittade++; } else { jobs[i].style.display='none'; }
 }
 if(hittade==0){ document.getElementById('inget').style.display='block'; } else { document.getElementById('inget').style.display='none'; }
+}
+function ansok(namn){
+alert("Du har ansökt till: " + namn + "\n\nVi kontaktar dig snart! ✅");
 }
 </script>
 </body>
