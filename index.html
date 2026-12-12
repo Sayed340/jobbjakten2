@@ -5,42 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jobbjakten - Stockholm</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;padding:20px}
+body{font-family:Arial;background:#f5f5f5;padding:20px;margin:0}
 h1{text-align:center}
-.search{max-width:600px;margin:20px auto;display:flex;gap:10px}
-.search input{flex:1;padding:14px;border-radius:10px;border:1px solid #ddd;font-size:16px}
-.jobs{max-width:800px;margin:0 auto;display:grid;gap:15px}
-.job{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
-.job h3{margin:0 0 5px}
-.tag{background:#eef2ff;padding:4px 10px;border-radius:20px;font-size:12px;margin-right:5px}
-button{background:#111;color:white;border:0;padding:10px 16px;border-radius:8px;margin-top:10px}
+input{width:70%;padding:14px;font-size:16px;border-radius:10px;border:1px solid #ddd}
+.job{background:white;padding:15px;border-radius:12px;margin:10px auto;max-width:600px}
+button{background:#111;color:white;border:0;padding:12px 18px;border-radius:8px}
 </style>
 </head>
 <body>
 <h1>🔍 Jobbjakten - Stockholm</h1>
-<p style="text-align:center">Hitta ditt nästa jobb i Stockholm</p>
-<div class="search">
-<div class="search">
-<input id="sok" placeholder="Sök: Kock, Lager, Södermalm...">
-<button onclick="filtrera()">SÖK</button>
+<p style="text-align:center">Skriv Kock, Lager, Södermalm...</p>
+<div style="text-align:center">
+<input id="sok" placeholder="Sök jobb...">
+<button type="button" onclick="sokJobb()">SÖK</button>
 </div>
-</div>
-<div class="jobs" id="lista">
-<div class="job"><h3>👨‍🍳 Kock - Södermalm</h3><p><span class="tag">Stockholm</span><span class="tag">32 000 kr</span></p><p>Restaurang söker kock. Heltid.</p><button>Sök jobbet</button></div>
-<div class="job"><h3>🍽️ Servitör - Gamla Stan</h3><p><span class="tag">Stockholm</span><span class="tag">29 000 kr</span></p><p>Café i Gamla Stan söker servitör.</p><button>Sök jobbet</button></div>
-<div class="job"><h3>📦 Lagerarbetare - Arlanda</h3><p><span class="tag">Stockholm</span><span class="tag">30 500 kr</span></p><p>Lager i Arlanda söker personal.</p><button>Sök jobbet</button></div>
-<div class="job"><h3>🧹 Städare - Vasastan</h3><p><span class="tag">Stockholm</span><span class="tag">27 000 kr</span></p><p>Städfirma i Vasastan söker städare.</p><button>Sök jobbet</button></div>
-<div class="job"><h3>☕ Barista - Östermalm</h3><p><span class="tag">Stockholm</span><span class="tag">28 500 kr</span></p><p>Café söker barista.</p><button>Sök jobbet</button></div>
-<div class="job"><h3>🚗 Budbilsförare - Kungsholmen</h3><p><span class="tag">Stockholm</span><span class="tag">31 000 kr</span></p><p>Budfirma söker förare med B-körkort.</p><button>Sök jobbet</button></div>
-<div class="job"><h3>💻 Kundtjänst - Solna</h3><p><span class="tag">Stockholm</span><span class="tag">30 000 kr</span></p><p>Kundtjänst i Solna, svenska + engelska.</p><button>Sök jobbet</button></div>
-<div class="job"><h3>🏪 Butiksmedarbetare - City</h3><p><span class="tag">Stockholm</span><span class="tag">28 000 kr</span></p><p>Butik i City söker medarbetare.</p><button>Sök jobbet</button></div>
+<div id="lista" style="margin-top:20px">
+<div class="job">👨‍🍳 <b>Kock - Södermalm</b><br>Stockholm - 32 000 kr</div>
+<div class="job">🍽️ <b>Servitör - Gamla Stan</b><br>Stockholm - 29 000 kr</div>
+<div class="job">📦 <b>Lagerarbetare - Arlanda</b><br>Stockholm - 30 500 kr</div>
+<div class="job">🧹 <b>Städare - Vasastan</b><br>Stockholm - 27 000 kr</div>
+<div class="job">☕ <b>Barista - Östermalm</b><br>Stockholm - 28 500 kr</div>
+<div class="job">🚗 <b>Budbilsförare - Kungsholmen</b><br>Stockholm - 31 000 kr</div>
+<div class="job">💻 <b>Kundtjänst - Solna</b><br>Stockholm - 30 000 kr</div>
+<div class="job">🏪 <b>Butiksmedarbetare - City</b><br>Stockholm - 28 000 kr</div>
 </div>
 <script>
-function filtrera(){
-let q=document.getElementById('sok').value.toLowerCase();
-document.querySelectorAll('.job').forEach(j=>{
-j.style.display=j.innerText.toLowerCase().includes(q)?'block':'none';
-});
+function sokJobb(){
+var q = document.getElementById('sok').value.toLowerCase();
+var jobs = document.getElementsByClassName('job');
+for(var i=0;i<jobs.length;i++){
+var text = jobs[i].innerText.toLowerCase();
+if(text.indexOf(q) !== -1){ jobs[i].style.display='block'; } else { jobs[i].style.display='none'; }
+}
 }
 </script>
 </body>
