@@ -1,66 +1,44 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="sv">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jobbjakten - Hitta ditt nästa jobb</title>
+<title>Jobbjakten - Stockholm</title>
 <style>
-body{font-family:Arial,sans-serif;background:#f4f6f8;margin:0;padding:20px}
-h1{color:#1a73e8;text-align:center}
+body{font-family:Arial,sans-serif;background:#f5f5f5;margin:0;padding:20px}
+h1{text-align:center}
 .search{max-width:600px;margin:20px auto;display:flex;gap:10px}
-.search input{flex:1;padding:12px;border-radius:8px;border:1px solid #ccc;font-size:16px}
-.search button{padding:12px 20px;background:#1a73e8;color:white;border:none;border-radius:8px;cursor:pointer}
-.jobs{max-width:600px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-.job{background:white;padding:16px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08);cursor:pointer}
-.job h3{margin:0}
-.job p{margin:4px 0;color:#555}
-.price{color:#1a73e8;font-weight:bold}
-.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);justify-content:center;align-items:center}
-.modal-box{background:white;padding:24px;border-radius:16px;max-width:400px;width:90%}
-.modal-box button{margin-top:12px;padding:10px 16px;background:#1a73e8;color:white;border:none;border-radius:8px;cursor:pointer}
+.search input{flex:1;padding:14px;border-radius:10px;border:1px solid #ddd;font-size:16px}
+.jobs{max-width:800px;margin:0 auto;display:grid;gap:15px}
+.job{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+.job h3{margin:0 0 5px}
+.tag{background:#eef2ff;padding:4px 10px;border-radius:20px;font-size:12px;margin-right:5px}
+button{background:#111;color:white;border:0;padding:10px 16px;border-radius:8px;margin-top:10px}
 </style>
 </head>
 <body>
-<h1>Jobbjakten</h1>
-<p style="text-align:center">Hitta ditt nästa jobb enkelt och snabbt!</p>
+<h1>🔍 Jobbjakten - Stockholm</h1>
+<p style="text-align:center">Hitta ditt nästa jobb i Stockholm</p>
 <div class="search">
-<input id="sok" placeholder="Skriv t.ex. lager, Stockholm...">
-<button onclick="sokJobb()">Sök</button>
+<input id="sok" placeholder="Sök: Kock, Lager, Södermalm..." oninput="filtrera()">
 </div>
-<div class="jobs" id="jobbLista"></div>
-<div class="modal" id="modal">
-<div class="modal-box">
-<h2 id="mTitel"></h2>
-<p id="mInfo"></p>
-<p id="mBeskrivning"></p>
-<button onclick="stang()">Stäng</button>
-<button onclick="alert('Bra! Du har ansökt!')">Ansök här</button>
-</div>
+<div class="jobs" id="lista">
+<div class="job"><h3>👨‍🍳 Kock - Södermalm</h3><p><span class="tag">Stockholm</span><span class="tag">32 000 kr</span></p><p>Restaurang söker kock. Heltid.</p><button>Sök jobbet</button></div>
+<div class="job"><h3>🍽️ Servitör - Gamla Stan</h3><p><span class="tag">Stockholm</span><span class="tag">29 000 kr</span></p><p>Café i Gamla Stan söker servitör.</p><button>Sök jobbet</button></div>
+<div class="job"><h3>📦 Lagerarbetare - Arlanda</h3><p><span class="tag">Stockholm</span><span class="tag">30 500 kr</span></p><p>Lager i Arlanda söker personal.</p><button>Sök jobbet</button></div>
+<div class="job"><h3>🧹 Städare - Vasastan</h3><p><span class="tag">Stockholm</span><span class="tag">27 000 kr</span></p><p>Städfirma i Vasastan söker städare.</p><button>Sök jobbet</button></div>
+<div class="job"><h3>☕ Barista - Östermalm</h3><p><span class="tag">Stockholm</span><span class="tag">28 500 kr</span></p><p>Café söker barista.</p><button>Sök jobbet</button></div>
+<div class="job"><h3>🚗 Budbilsförare - Kungsholmen</h3><p><span class="tag">Stockholm</span><span class="tag">31 000 kr</span></p><p>Budfirma söker förare med B-körkort.</p><button>Sök jobbet</button></div>
+<div class="job"><h3>💻 Kundtjänst - Solna</h3><p><span class="tag">Stockholm</span><span class="tag">30 000 kr</span></p><p>Kundtjänst i Solna, svenska + engelska.</p><button>Sök jobbet</button></div>
+<div class="job"><h3>🏪 Butiksmedarbetare - City</h3><p><span class="tag">Stockholm</span><span class="tag">28 000 kr</span></p><p>Butik i City söker medarbetare.</p><button>Sök jobbet</button></div>
 </div>
 <script>
-const jobb=[
-{titel:"Lagerarbetare",plats:"Oskarshamn",lon:"180 kr/tim",beskrivning:"Plocka och packa varor på lager. Inget krav på erfarenhet, vi lär dig allt!"},
-{titel:"Kock",plats:"Kalmar",lon:"175 kr/tim",beskrivning:"Laga god mat på restaurang. Du ska kunna jobba i team och gilla högt tempo."},
-{titel:"Kassapersonal",plats:"Oskarshamn",lon:"150 kr/tim",beskrivning:"Jobba i kassa, hjälp kunder och fyll på varor i butik."},
-{titel:"Truckförare",plats:"Stockholm",lon:"195 kr/tim",beskrivning:"Kör truck på lager. Truckkort är ett plus men inget krav."},
-{titel:"Utvecklare",plats:"Softhouse - Distans",lon:"45000 kr/mån",beskrivning:"Bygg hemsidor och appar med Python och JavaScript. Perfekt för dig som gillar att lösa problem!"}
-];
-function visa(lista){
-document.getElementById("jobbLista").innerHTML=lista.map((j,i)=>`<div class="job" onclick="oppna(${i})"><h3>${j.titel}</h3><p>${j.plats}</p><p class="price">${j.lon}</p><p style="color:#1a73e8">Klicka för mer info →</p></div>`).join("");
+function filtrera(){
+let q=document.getElementById('sok').value.toLowerCase();
+document.querySelectorAll('.job').forEach(j=>{
+j.style.display=j.innerText.toLowerCase().includes(q)?'block':'none';
+});
 }
-function oppna(i){
-const j=jobb[i];
-document.getElementById("mTitel").innerText=j.titel+" - "+j.plats;
-document.getElementById("mInfo").innerText="Lön: "+j.lon;
-document.getElementById("mBeskrivning").innerText=j.beskrivning;
-document.getElementById("modal").style.display="flex";
-}
-function stang(){document.getElementById("modal").style.display="none";}
-function sokJobb(){
-const q=document.getElementById("sok").value.toLowerCase();
-visa(jobb.filter(j=>(j.titel+j.plats).toLowerCase().includes(q)));
-}
-visa(jobb);
 </script>
 </body>
 </html>
