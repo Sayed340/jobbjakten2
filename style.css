@@ -1,0 +1,37 @@
+body {
+  font-family: -apple-system, Arial, sans-serif;
+  background: #f2f4f7;
+  margin: 0;
+  padding: 12px;
+  font-size: 16px;
+}
+h1 {
+  font-size: 24px;
+  text-align: center;
+  color: #111;
+}
+.job-card {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 12px 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+button, .apply-btn {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+}
+input {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  box-sizing: border-box;
+}

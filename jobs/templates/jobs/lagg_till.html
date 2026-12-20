@@ -1,0 +1,15 @@
+<h1>Lägg till jobb</h1>
+<form method="post">
+    {% csrf_token %}
+    <p>Företag: <input type="text" name="company"></p>
+    <p>Jobb: <input type="text" name="position"></p>
+    <p>Status:
+        <select name="status">
+            <option value="sokt">Sökt</option>
+            <option value="vanta">Väntar svar</option>
+            <option value="intervju">Intervju</option>
+        </select>
+    </p>
+    <button type="submit">Spara</button>
+</form>
+<a href="/">Tillbaka</a>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jobbjakten - Hitta ditt nästa jobb</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f6f8;margin:0;padding:20px}
+.container{max-width:800px;margin:0 auto}
+h1{color:#2563eb;font-size:36px;text-align:center;margin-bottom:5px}
+p.sub{text-align:center;color:#555;font-size:18px;margin-bottom:25px}
+.search{display:flex;gap:10px;margin-bottom:25px}
+.search input{flex:1;padding:12px;border-radius:10px;border:1px solid #ddd;font-size:16px}
+.search button{background:#2563eb;color:white;border:none;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer}
+.card{background:white;padding:20px;border-radius:15px;margin-bottom:15px;box-shadow:0 2px 10px rgba(0,0,0,0.05)}
+.card h2{margin:0 0 5px 0;font-size:20px}
+.card p{margin:0;color:#666}
+.price{color:#16a34a;font-weight:bold;font-size:18px;margin-top:10px !important}
+.btn{background:#2563eb;color:white;border:none;padding:10px 18px;border-radius:10px;cursor:pointer;margin-top:10px}
+.add{background:#16a34a;color:white;border:none;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer;display:block;margin:0 auto 20px auto}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>💼 Jobbjakten</h1>
+<p class="sub">Hitta ditt nästa jobb enkelt och snabbt!</p>
+<div class="search">
+<button class="add">+ Lägg till jobb</button>
+<form method="get" style="display:flex; gap:10px; flex:1;">
+<input type="text" name="q" value="{{ query }}" placeholder="Sök jobb...">
+<button type="submit">Sök</button>
+</form>
+</div>
+{% for job in jobs %}
+<div class="card">
+<h2>{{ job.position }} - {{ job.company }}</h2>
+<p>{{ job.company }} • {{ job.status }}</p>
+<p class="price">{{ job.notes }}</p>
+<button class="btn">Ansök nu</button>
+</div>
+{% empty %}
+<p style="text-align:center;">Inga jobb hittades för "{{ query }}"</p>
+{% endfor %}
+
+</div>
+</body>
+</html>

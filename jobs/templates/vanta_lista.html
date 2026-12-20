@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vänta-listan - Jobbjakten</title>
+    <style>
+        body { font-family: sans-serif; background: #F6F7FB; margin: 0; }
+        .header { background: #0F2040; color: white; padding: 20px; }
+        .header h1 { margin: 0; }
+        .container { padding: 20px; }
+        .card { background: white; padding: 15px; margin-bottom: 12px; border-radius: 12px; }
+        .dot { color: #FACC15; font-size: 22px; }
+        .pill { background: #FEF9C3; padding: 5px 12px; border-radius: 20px; display: inline-block; }
+        a { color: white; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Jobbjakten</h1>
+        <a href="/">← Tillbaka till alla jobb</a>
+    </div>
+
+    <div class="container">
+        <h2>🟡 Väntar på svar</h2>
+        <p>{{ jobs.count }} jobb - Du har koll!</p>
+
+        {% for job in jobs %}
+        <div class="card">
+            <h3><span class="dot">●</span> {{ job.company }} - {{ job.position }}</h3>
+            <p>Sökt: {{ job.date_applied }}</p>
+            <span class="pill">● Väntar...</span>
+            <p>{{ job.notes }}</p>
+        </div>
+        {% empty %}
+        <p>Inga jobb att vänta på just nu!</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
