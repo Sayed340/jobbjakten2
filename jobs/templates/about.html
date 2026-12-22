@@ -15,6 +15,8 @@ p { color: #555; line-height: 1.6; }
 .btn { display: block; background: #667eea; color: white; text-decoration: none; padding: 12px; border-radius: 10px; margin: 8px 0; font-weight: bold; }
 .btn2 { background: #333; }
 a.back { display: block; margin-top: 15px; color: #888; text-decoration: none; font-size: 14px; }
+body { position: relative; overflow: hidden; }
+body::before { content: ""; position: fixed; inset: 0; background-image: url("https://github.com/SayedMohamed2.png"); background-size: cover; background-position: center; filter: blur(6px); opacity: 0.35; z-index: -1; }
 </style>
 </head>
 <body>
@@ -36,6 +38,4 @@ a.back { display: block; margin-top: 15px; color: #888; text-decoration: none; f
 </div>
 </body>
 </html>
-.profile { position: relative; overflow: hidden; }
-.profile::before { content: ""; position: absolute; inset: 0; background-image: url("https://github.com/SayedMohamed2.png"); background-size: cover; background-position: center; filter: blur(6px); opacity: 0.35; }
-.profile > * { position: relative; z-index: 1; }
+.profile 
