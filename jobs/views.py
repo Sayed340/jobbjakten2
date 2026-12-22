@@ -20,5 +20,5 @@ def lagg_till(request):
             return redirect('vanta_lista')
         return redirect('home')
     return render(request, 'jobs/lagg_till.html')       
-    def about(request):
+def about(request):
         return render(request, 'about.html')
