@@ -21,4 +21,4 @@ def lagg_till(request):
         return redirect('home')
     return render(request, 'jobs/lagg_till.html')       
     def about(request):
-    return render(request, 'about.html')
+        return render(request, 'about.html')
