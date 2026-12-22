@@ -36,3 +36,6 @@ a.back { display: block; margin-top: 15px; color: #888; text-decoration: none; f
 </div>
 </body>
 </html>
+.profile { position: relative; overflow: hidden; }
+.profile::before { content: ""; position: absolute; inset: 0; background-image: url("https://github.com/SayedMohamed2.png"); background-size: cover; background-position: center; filter: blur(6px); opacity: 0.35; }
+.profile > * { position: relative; z-index: 1; }
