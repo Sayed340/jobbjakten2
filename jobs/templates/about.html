@@ -1,21 +1,37 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Om mig - Sayed</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-body { font-family: Arial; text-align: center; background: #f0f0f0; padding: 20px; }
-.box { background: white; max-width: 600px; margin: auto; padding: 30px; border-radius: 15px; }
-h1 { color: #333; }
-p { font-size: 18px; line-height: 1.6; }
-a { color: #007bff; font-weight: bold; }
+body { margin: 0; font-family: sans-serif; background: linear-gradient(135deg, #667eea, #764ba2); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
+.card { background: white; border-radius: 20px; padding: 30px; max-width: 400px; width: 100%; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+.avatar { width: 120px; height: 120px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 60px; margin: 0 auto 15px; }
+h1 { margin: 5px 0; font-size: 28px; }
+.job { color: #667eea; font-weight: bold; margin: 0 0 15px; }
+p { color: #555; line-height: 1.6; }
+.skills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 20px 0; }
+.skill { background: #eef2ff; color: #667eea; padding: 6px 14px; border-radius: 20px; font-size: 14px; font-weight: bold; }
+.btn { display: block; background: #667eea; color: white; text-decoration: none; padding: 12px; border-radius: 10px; margin: 8px 0; font-weight: bold; }
+.btn2 { background: #333; }
+a.back { display: block; margin-top: 15px; color: #888; text-decoration: none; font-size: 14px; }
 </style>
 </head>
 <body>
-<div class="box">
+<div class="card">
+<div class="avatar">👨‍💻</div>
 <h1>Sayed</h1>
-<h2>Python-utvecklare</h2>
-<p>Hej, jag heter Sayed och vill jobba som Python-utvecklare. Jag gillar att bygga hemsidor och appar som faktiskt funkar på riktigt - som Jobbjakten!</p>
-<p><a href="/">← Tillbaka till Jobbjakten</a></p>
+<p class="job">Python-utvecklare</p>
+<p>Hej, jag heter Sayed och vill jobba som Python-utvecklare. Jag älskar att bygga webbsidor och appar med Django!</p>
+<div class="skills">
+<span class="skill">Python</span>
+<span class="skill">Django</span>
+<span class="skill">HTML</span>
+<span class="skill">CSS</span>
+<span class="skill">GitHub</span>
+</div>
+<a class="btn" href="/jobs/">Se mina jobb</a>
+<a class="btn btn2" href="https://github.com/">Min GitHub</a>
+<a class="back" href="/">← Tillbaka hem</a>
 </div>
 </body>
 </html>
