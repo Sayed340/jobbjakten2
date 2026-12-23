@@ -6,7 +6,9 @@
 <title>Jobb-AI - Din Jobbcoach</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
-body{background:linear-gradient(135deg,#667eea,#764ba2);min-height:100vh;display:flex;justify-content:center;padding:15px}
+body{min-height:100vh;display:flex;justify-content:center;padding:15px;background:url('bg.jpg') center/cover fixed}
+body::before{content:'';position:fixed;inset:0;background:url('bg.jpg') center/cover fixed;filter:blur(12px) brightness(0.7);z-index:-1}
+.box{background:rgba(255,255,255,0.92) !important}
 .box{background:white;width:100%;max-width:480px;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;height:92vh;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .top{background:linear-gradient(135deg,#667eea,#764ba2);color:white;padding:18px;text-align:center}
 .top h1{font-size:24px}
