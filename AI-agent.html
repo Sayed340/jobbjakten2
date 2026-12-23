@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Jobb-AI - Jobbjakten</title>
+<style>
+body { font-family: Arial; background: #f0f0f0; padding: 20px; }
+.box { background: white; max-width: 500px; margin: auto; padding: 20px; border-radius: 15px; }
+#chat { height: 350px; overflow-y: auto; border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; }
+.mig { text-align: right; color: blue; margin: 5px; }
+.ai { text-align: left; color: green; margin: 5px; }
+input { width: 70%; padding: 10px; }
+button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; }
+</style>
+</head>
+<body>
+<div class="box">
+<h2>🤖 Jobb-AI - Din Jobbcoach</h2>
+<p>Byggd av Sayed - Fråga mig om jobb, CV eller intervju!</p>
+<div id="chat">
+<div class="ai">AI: Hej! Jag är din Jobb-AI! Vad söker du för jobb? Jag kan hjälpa dig med CV, intervju eller att hitta jobb!</div>
+</div>
+<input id="input" placeholder="Skriv här... t.ex. Hur skriver jag CV?">
+<button onclick="skicka()">Skicka</button>
+<br><br>
+<a href="index.html">⬅️ Tillbaka till Jobbjakten</a>
+</div>
+
+<script>
+function skicka() {
+  let input = document.getElementById("input");
+  let fråga = input.value;
+  let f = fråga.toLowerCase();
+  let chat = document.getElementById("chat");
+  chat.innerHTML += `<div class="mig">Du: ${fråga}</div>`;
+  let svar = "";
+
+  if (f.includes("hej då") || f.includes("hejdå") || f.includes("tack")) {
+    svar = "Lycka till med jobbsökandet! Du kommer få jobb, jag lovar! 👋🍀";
+  }
+  else if (f.includes("cv") || f.includes("ansökan")) {
+    svar = "Bra fråga! Ett bra CV ska vara kort - max 1 sida! Skriv: 1. Ditt namn + kontakt, 2. Vad du kan (t.ex. Python, HTML), 3. Vad du har gjort (projekt, praktik). Vill du att jag hjälper dig skriva ditt CV?";
+  }
+  else if (f.includes("intervju") || f.includes("säga") || f.includes("nervös")) {
+    svar = "Intervju-tips! 💪 1. Kom 10 min tidigt, 2. Säg vad du har BYGGT (som din Jobbjakten-sida!), 3. Var ärlig - säg 'jag lär mig snabbt!'. Du kommer klara det!";
+  }
+  else if (f.includes("lager") || f.includes("butik") || f.includes("kock") || f.includes("jobb") || f.includes("söker") || f.includes("hitta")) {
+    svar = `Du söker ${fråga}? Bra val! Kolla på Jobbjakten - sök på det jobbet där! Och kom ihåg: sök MÅNGA jobb, som Sayed gjorde - han sökte 11 jobb på en dag! 🔥`;
+  }
+  else if (f.includes("lön") || f.includes("tjänar") || f.includes("kostar") || f.includes("mycket")) {
+    svar = "Som junior utvecklare tjänar man runt 30 000 - 35 000 kr i månaden i Stockholm. Men det viktigaste först är att få in foten och lära sig!";
+  }
+  else if (f.includes("hej")) {
+    svar = "Hej! Vad kan jag hjälpa dig med? Fråga om CV, intervju eller att hitta jobb!";
+  }
+  else {
+    svar = "Förlåt, jag förstod inte riktigt. Fråga mig om CV, intervju, lön eller att hitta jobb!";
+  }
+
+  chat.innerHTML += `<div class="ai">AI: ${svar}</div>`;
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+</body>
+</html>
