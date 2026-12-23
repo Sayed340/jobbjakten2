@@ -7,8 +7,16 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
 body{min-height:100vh;display:flex;justify-content:center;padding:15px;background:url('IMG_0967.jpeg') center/cover fixed}
-body::before{content:'';position:fixed;inset:0;background:url('IMG_0967.jpeg') center/cover fixed;filter:blur(12px) brightness(0.7);z-index:-1}
-.box{background:rgba(255,255,255,0.92) !important}
+body::before{content:'';position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:-1}
+.box{background:transparent !important;box-shadow:none !important}
+.top{background:transparent !important;color:white !important}
+#chat{background:transparent !important}
+.msg.ai{background:rgba(255,255,255,0.9);color:black}
+.msg.me{background:rgba(0,0,0,0.7);color:white}
+.quick{background:rgba(0,0,0,0.5) !important}
+.input{background:rgba(0,0,0,0.5) !important}
+.input input{background:white}
+.top a{background:white !important;color:black !important}
 .box{background:white;width:100%;max-width:480px;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;height:92vh;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .top{background:linear-gradient(135deg,#667eea,#764ba2);color:white;padding:18px;text-align:center}
 .top h1{font-size:24px}
