@@ -1,65 +1,66 @@
 <!DOCTYPE html>
-<html>
+<html lang="sv">
 <head>
-<title>Jobb-AI - Jobbjakten</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jobb-AI - Din Jobbcoach</title>
 <style>
-body { font-family: Arial; background: #f0f0f0; padding: 20px; }
-.box { background: white; max-width: 500px; margin: auto; padding: 20px; border-radius: 15px; }
-#chat { height: 350px; overflow-y: auto; border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; }
-.mig { text-align: right; color: blue; margin: 5px; }
-.ai { text-align: left; color: green; margin: 5px; }
-input { width: 70%; padding: 10px; }
-button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; }
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
+body{background:linear-gradient(135deg,#667eea,#764ba2);min-height:100vh;display:flex;justify-content:center;padding:15px}
+.box{background:white;width:100%;max-width:480px;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;height:92vh;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.top{background:linear-gradient(135deg,#667eea,#764ba2);color:white;padding:18px;text-align:center}
+.top h1{font-size:24px}
+.top p{font-size:13px;opacity:.9;margin-top:4px}
+.top a{display:inline-block;margin-top:10px;background:white;color:#764ba2;padding:6px 14px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:13px}
+#chat{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:10px;background:#f8f9ff}
+.msg{max-width:85%;padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.5}
+.ai{background:white;align-self:flex-start;border-bottom-left-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.me{background:#667eea;color:white;align-self:flex-end;border-bottom-right-radius:4px}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:10px;background:white;border-top:1px solid #eee}
+.quick button{background:#eef0ff;border:1px solid #ddd;padding:7px 11px;border-radius:20px;font-size:13px;cursor:pointer}
+.input{display:flex;padding:12px;background:white;border-top:1px solid #eee;gap:8px}
+.input input{flex:1;padding:12px;border:2px solid #eee;border-radius:25px;outline:none;font-size:15px}
+.input button{background:#667eea;color:white;border:none;padding:12px 20px;border-radius:25px;font-weight:bold;cursor:pointer}
 </style>
 </head>
 <body>
 <div class="box">
-<h2>🤖 Jobb-AI - Din Jobbcoach</h2>
-<p>Byggd av Sayed - Fråga mig om jobb, CV eller intervju!</p>
-<div id="chat">
-<div class="ai">AI: Hej! Jag är din Jobb-AI! Vad söker du för jobb? Jag kan hjälpa dig med CV, intervju eller att hitta jobb!</div>
+<div class="top">
+<h1>🤖 Jobb-AI</h1>
+<p>Din Jobbcoach • Byggd av Sayed</p>
+<a href="index.html">⬅ Tillbaka till Jobbjakten</a>
 </div>
-<input id="input" placeholder="Skriv här... t.ex. Hur skriver jag CV?">
-<button onclick="skicka()">Skicka</button>
-<br><br>
-<a href="index.html">⬅️ Tillbaka till Jobbjakten</a>
+<div id="chat"></div>
+<div class="quick">
+<button onclick="ask('Hur skriver jag CV?')">📄 CV</button>
+<button onclick="ask('Hur klarar jag intervjun?')">🎤 Intervju</button>
+<button onclick="ask('Hur skriver jag personligt brev?')">✉️ Brev</button>
+<button onclick="ask('Vad ska jag ha för lön?')">💰 Lön</button>
+<button onclick="ask('Hur hittar jag praktik?')">🔍 Praktik</button>
 </div>
-
+<div class="input">
+<input id="inp" placeholder="Fråga mig om jobb..." onkeypress="if(event.key==='Enter')send()">
+<button onclick="send()">Skicka ➤</button>
+</div>
+</div>
 <script>
-function skicka() {
-  let input = document.getElementById("input");
-  let fråga = input.value;
-  let f = fråga.toLowerCase();
-  let chat = document.getElementById("chat");
-  chat.innerHTML += `<div class="mig">Du: ${fråga}</div>`;
-  let svar = "";
-
-  if (f.includes("hej då") || f.includes("hejdå") || f.includes("tack")) {
-    svar = "Lycka till med jobbsökandet! Du kommer få jobb, jag lovar! 👋🍀";
-  }
-  else if (f.includes("cv") || f.includes("ansökan")) {
-    svar = "Bra fråga! Ett bra CV ska vara kort - max 1 sida! Skriv: 1. Ditt namn + kontakt, 2. Vad du kan (t.ex. Python, HTML), 3. Vad du har gjort (projekt, praktik). Vill du att jag hjälper dig skriva ditt CV?";
-  }
-  else if (f.includes("intervju") || f.includes("säga") || f.includes("nervös")) {
-    svar = "Intervju-tips! 💪 1. Kom 10 min tidigt, 2. Säg vad du har BYGGT (som din Jobbjakten-sida!), 3. Var ärlig - säg 'jag lär mig snabbt!'. Du kommer klara det!";
-  }
-  else if (f.includes("lager") || f.includes("butik") || f.includes("kock") || f.includes("jobb") || f.includes("söker") || f.includes("hitta")) {
-    svar = `Du söker ${fråga}? Bra val! Kolla på Jobbjakten - sök på det jobbet där! Och kom ihåg: sök MÅNGA jobb, som Sayed gjorde - han sökte 11 jobb på en dag! 🔥`;
-  }
-  else if (f.includes("lön") || f.includes("tjänar") || f.includes("kostar") || f.includes("mycket")) {
-    svar = "Som junior utvecklare tjänar man runt 30 000 - 35 000 kr i månaden i Stockholm. Men det viktigaste först är att få in foten och lära sig!";
-  }
-  else if (f.includes("hej")) {
-    svar = "Hej! Vad kan jag hjälpa dig med? Fråga om CV, intervju eller att hitta jobb!";
-  }
-  else {
-    svar = "Förlåt, jag förstod inte riktigt. Fråga mig om CV, intervju, lön eller att hitta jobb!";
-  }
-
-  chat.innerHTML += `<div class="ai">AI: ${svar}</div>`;
-  input.value = "";
-  chat.scrollTop = chat.scrollHeight;
+const chat=document.getElementById('chat');
+function add(t,who){let d=document.createElement('div');d.className='msg '+who;d.innerText=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function ask(t){document.getElementById('inp').value=t;send()}
+function send(){let i=document.getElementById('inp');let q=i.value.trim();if(!q)return;add(q,'me');i.value='';setTimeout(()=>add(getAnswer(q.toLowerCase()),'ai'),400)}
+function getAnswer(q){
+if(q.includes('hej')||q.includes('tjena')||q.includes('hallå'))return "Hej! 😊 Kul att du är här! Fråga mig om CV, intervju, personligt brev, lön eller praktik!";
+if(q.includes('cv')||q.includes('merit'))return "Bra fråga! Ett bra CV ska vara max 1 sida! ✅\n\n1. Namn + kontakt högst upp\n2. Vad du kan (t.ex. Python, HTML, CSS)\n3. Vad du har gjort (projekt, praktik, Jobbjakten!)\n4. Håll det kort och snyggt!\n\nVill du ha hjälp att skriva ditt? Berätta vad du kan!";
+if(q.includes('intervju'))return "Intervju-tips från mig! 🎤\n\n1. Kom 10 min tidigt\n2. Öva: 'Berätta om dig själv' - 30 sekunder\n3. Titta i ögonen och le\n4. Ställ en fråga i slutet: 'Vad är roligast med jobbet?'\n5. Tacka efteråt!\n\nDu kommer klara det galant!";
+if(q.includes('brev')||q.includes('personligt'))return "Personligt brev - så här! ✉️\n\n1. Hej + vilket jobb du söker\n2. Varför DU passar - 2 meningar\n3. Ett exempel: 'Jag byggde Jobbjakten...'\n4. Avsluta: 'Jag ser fram emot att höra från er!'\n\nMax en halv sida. Kort = bra!";
+if(q.includes('lön')||q.includes('pengar')||q.includes('tjänar'))return "Lön! 💰\n\nFör första jobbet / praktik är det vanligt med 0 kr eller lite lön - det är OK! Du får erfarenhet!\n\nFör sommarjobb: ca 100-130 kr/timmen.\nFör junior utvecklare: ca 28 000 - 32 000 kr/månad.\n\nViktigast: Få in en fot och lär dig!";
+if(q.includes('praktik')||q.includes('hitta')||q.includes('jobb'))return "Så hittar du praktik / jobb! 🔍\n\n1. Kolla Jobbjakten - där finns länkar!\n2. Sök på LinkedIn, Arbetsförmedlingen, Indeed\n3. Skicka till företag du gillar - även om de inte har annons!\n4. Berätta för alla du känner att du söker!\n\nTips: Skicka 5 ansökningar varje vecka!";
+if(q.includes('tack'))return "Varsågod! 😊 Du är grym som kämpar för ditt drömjobb! Lycka till - jag hejar på dig!";
+if(q.includes('vem')&&q.includes('bygg'))return "Jag är byggd av Sayed! Han är bäst! 🚀 Han byggde både Jobbjakten och mig!";
+if(q.includes('hjälp'))return "Jag kan hjälpa dig med:\n📄 CV\n🎤 Intervju\n✉️ Personligt brev\n💰 Lön\n🔍 Hitta praktik\n\nTryck på knapparna ovan eller skriv din fråga!";
+return "Intressant fråga! 🤔 Jag kan bäst svara på CV, intervju, personligt brev, lön och praktik. Prova att fråga om något av det - eller tryck på knapparna ovan!";
 }
+add("Hej! Jag är din Jobb-AI! 🤖\n\nJag är byggd av Sayed för att hjälpa dig få ditt drömjobb!\n\nFråga mig om CV, intervju, personligt brev, lön eller praktik - eller tryck på knapparna nedan!",'ai');
 </script>
 </body>
 </html>
