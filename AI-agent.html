@@ -58,6 +58,7 @@ const chat=document.getElementById('chat');
 function add(t,who){let d=document.createElement('div');d.className='msg '+who;d.innerText=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
 function ask(t){document.getElementById('inp').value=t;send()}
 function send(){let i=document.getElementById('inp');let q=i.value.trim();if(!q)return;add(q,'me');i.value='';setTimeout(()=>add(getAnswer(q.toLowerCase()),'ai'),400)}
+function getAnswer(q){
 if(q.includes('praktik')||q.includes('hitta')||q.includes('jobb'))return "Så hittar du praktik / jobb! 🔍\n\n1. Kolla Jobbjakten!\n2. Sök på LinkedIn, Arbetsförmedlingen, Indeed\n3. Skicka till företag du gillar - även utan annons!\n4. Berätta för alla att du söker!";
 if(q.includes('tack'))return "Varsågod! 😊 Du är grym som kämpar för ditt drömjobb! Lycka till - jag hejar på dig!";
 if(q.includes('vem')&&q.includes('bygg'))return "Jag är byggd av Sayed! Han är bäst! 🚀 Han byggde både Jobbjakten och mig!";
