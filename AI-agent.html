@@ -57,8 +57,25 @@ body::before{content:'';position:fixed;inset:0;background:rgba(0,0,0,0.45);z-ind
 const chat=document.getElementById('chat');
 function add(t,who){let d=document.createElement('div');d.className='msg '+who;d.innerText=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
 function ask(t){document.getElementById('inp').value=t;send()}
-function send(){let i=document.getElementById('inp');let q=i.value.trim();if(!q)return;add(q,'me');i.value='';setTimeout(()=>add(getAnswer(q.toLowerCase()),'ai'),400)}
-function getAnswer(q){
+async function send(){
+  let i=document.getElementById('inp');
+  let q=i.value.trim();
+  if(!q) return;
+  add(q,'me');
+  i.value='';
+  add("Skriver... 🤔",'ai');
+
+  try{
+    let res = await fetch('https://text.pollinations.ai/' + encodeURIComponent("Du är en hjälpsam jobbcoach för ungdomar i Sverige. Svara kort, enkelt och på svenska. Fråga: " + q));
+    let text = await res.text();
+    // Ta bort "Skriver..." och lägg in riktiga svaret
+    chat.lastChild.remove();
+    add(text,'ai');
+  }catch(e){
+    chat.lastChild.remove();
+    add("Oj, AI:n är offline just nu. Fråga mig om CV, intervju eller lön så länge!",'ai');
+  }
+}
 if(q.includes('hej')||q.includes('tjena'))return "Hej! 😊 Kul att du är här! Fråga mig om CV, intervju, brev, lön eller praktik!";
 if(q.includes('cv'))return "Ett bra CV ska vara max 1 sida! ✅ Namn + kontakt, vad du kan, vad du har gjort!";
 if(q.includes('intervju'))return "Intervju-tips! 🎤 Kom 10 min tidigt, titta i ögonen och le!";
