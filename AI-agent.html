@@ -1,62 +1,33 @@
 <!DOCTYPE html>
-<html lang="sv">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jobb-AI - Din Jobbcoach</title>
+<title>Jobb-AI - Jobbjakten</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif}
-body{min-height:100vh;display:flex;justify-content:center;padding:15px;background:url('IMG_0967.jpeg') center/cover fixed}
-body::before{content:'';position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:-1}
-.box{background:transparent !important;box-shadow:none !important}
-.top{background:transparent !important;color:white !important}
-#chat{background:transparent !important}
-.msg.ai{background:rgba(255,255,255,0.9);color:black}
-.msg.me{background:rgba(0,0,0,0.7);color:white}
-.quick{background:rgba(0,0,0,0.5) !important}
-.input{background:rgba(0,0,0,0.5) !important}
-.input input{background:white}
-.top a{background:white !important;color:black !important}
-.box{background:white;width:100%;max-width:480px;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;height:92vh;box-shadow:0 20px 50px rgba(0,0,0,.3)}
-.top{background:linear-gradient(135deg,#667eea,#764ba2);color:white;padding:18px;text-align:center}
-.top h1{font-size:24px}
-.top p{font-size:13px;opacity:.9;margin-top:4px}
-.top a{display:inline-block;margin-top:10px;background:white;color:#764ba2;padding:6px 14px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:13px}
-#chat{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:10px;background:#f8f9ff}
-.msg{max-width:85%;padding:11px 14px;border-radius:16px;font-size:15px;line-height:1.5}
-.ai{background:white;align-self:flex-start;border-bottom-left-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.me{background:#667eea;color:white;align-self:flex-end;border-bottom-right-radius:4px}
-.quick{display:flex;gap:6px;flex-wrap:wrap;padding:10px;background:white;border-top:1px solid #eee}
-.quick button{background:#eef0ff;border:1px solid #ddd;padding:7px 11px;border-radius:20px;font-size:13px;cursor:pointer}
-.input{display:flex;padding:12px;background:white;border-top:1px solid #eee;gap:8px}
-.input input{flex:1;padding:12px;border:2px solid #eee;border-radius:25px;outline:none;font-size:15px}
-.input button{background:#667eea;color:white;border:none;padding:12px 20px;border-radius:25px;font-weight:bold;cursor:pointer}
+body{font-family:Arial;background:#f0f0f0;padding:20px}
+.box{background:white;max-width:500px;margin:auto;padding:20px;border-radius:15px}
+#chat{height:350px;overflow-y:auto;border:1px solid #ddd;padding:10px;margin-bottom:10px}
+.msg{margin:5px;padding:8px;border-radius:10px}
+.me{text-align:right;background:#dbeafe}
+.ai{text-align:left;background:#dcfce7}
+input{width:70%;padding:10px}
+button{padding:10px 20px;background:#007bff;color:white;border:none;border-radius:5px}
 </style>
 </head>
 <body>
 <div class="box">
-<div class="top">
-<h1>🤖 Jobb-AI</h1>
-<p>Din Jobbcoach • Byggd av Sayed</p>
-<a href="index.html">⬅ Tillbaka till Jobbjakten</a>
-</div>
+<h2>🤖 Jobb-AI - Din Jobbcoach</h2>
+<p>Byggd av Sayed - Fråga mig om ALLT!</p>
 <div id="chat"></div>
-<div class="quick">
-<button onclick="ask('Hur skriver jag CV?')">📄 CV</button>
-<button onclick="ask('Hur klarar jag intervjun?')">🎤 Intervju</button>
-<button onclick="ask('Hur skriver jag personligt brev?')">✉️ Brev</button>
-<button onclick="ask('Vad ska jag ha för lön?')">💰 Lön</button>
-<button onclick="ask('Hur hittar jag praktik?')">🔍 Praktik</button>
+<input id="inp" placeholder="Skriv här... t.ex. Hur blir man rik?">
+<button onclick="send()">Skicka</button>
+<br><br>
+<a href="index.html">⬅️ Tillbaka till Jobbjakten</a>
 </div>
-<div class="input">
-<input id="inp" placeholder="Fråga mig om jobb..." onkeypress="if(event.key==='Enter')send()">
-<button onclick="send()">Skicka ➤</button>
-</div>
-</div>
+
 <script>
 const chat=document.getElementById('chat');
 function add(t,who){let d=document.createElement('div');d.className='msg '+who;d.innerText=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
-function ask(t){document.getElementById('inp').value=t;send()}
+
 async function send(){
   let i=document.getElementById('inp');
   let q=i.value.trim();
@@ -64,20 +35,17 @@ async function send(){
   add(q,'me');
   i.value='';
   add("Skriver... 🤔",'ai');
-
   try{
     let res = await fetch('https://text.pollinations.ai/' + encodeURIComponent("Du är en hjälpsam jobbcoach för ungdomar i Sverige. Svara kort, enkelt och på svenska. Fråga: " + q));
     let text = await res.text();
-    // Ta bort "Skriver..." och lägg in riktiga svaret
     chat.lastChild.remove();
     add(text,'ai');
   }catch(e){
     chat.lastChild.remove();
-    add("Oj, AI:n är offline just nu. Fråga mig om CV, intervju eller lön så länge!",'ai');
+    add("Oj, AI:n är offline just nu. Försök igen!",'ai');
   }
- 
 }
-add("Hej! Jag är din Jobb-AI! 🤖\n\nJag är byggd av Sayed för att hjälpa dig få ditt drömjobb!\n\nFråga mig om CV, intervju, personligt brev, lön eller praktik - eller tryck på knapparna nedan!",'ai');
+add("Hej! Jag är din Jobb-AI! 🤖 Fråga mig om ALLT!","ai");
 </script>
 </body>
 </html>
