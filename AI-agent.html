@@ -4,6 +4,16 @@
 <title>Jobb-AI - Jobbjakten</title>
 <style>
 body{font-family:Arial;background:#f0f0f0;padding:20px}
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: url('IMG_0967.jpeg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(8px) brightness(0.7);
+  z-index: -1;
+}
 .box{background:white;max-width:500px;margin:auto;padding:20px;border-radius:15px}
 #chat{height:350px;overflow-y:auto;border:1px solid #ddd;padding:10px;margin-bottom:10px}
 .msg{margin:5px;padding:8px;border-radius:10px}
