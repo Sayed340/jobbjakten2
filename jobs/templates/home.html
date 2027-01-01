@@ -31,6 +31,13 @@ p.sub{text-align:center;color:#555;font-size:18px;margin-bottom:25px}
 <button type="submit">Sök</button>
 </form>
 </div>
+<!-- DAG 2: Filter -->
+<div style="display:flex; gap:8px; margin:15px 0;">
+<a href="?status=" style="padding:8px 12px; background:#2563eb; color:white; border-radius:20px; text-decoration:none;">Alla</a>
+<a href="?status=Väntar" style="padding:8px 12px; background:#f59e0b; color:white; border-radius:20px; text-decoration:none;">Väntar</a>
+<a href="?status=Intervju" style="padding:8px 12px; background:#16a34a; color:white; border-radius:20px; text-decoration:none;">Intervju</a>
+<a href="?status=Avslag" style="padding:8px 12px; background:#dc2626; color:white; border-radius:20px; text-decoration:none;">Avslag</a>
+</div>
 {% for job in jobs %}
 <div class="card">
 <h2>{{ job.position }} - {{ job.company }}</h2>
